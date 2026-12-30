@@ -14,8 +14,9 @@ test("buat, edit, lalu assign produk ke merchant", async ({ page }) => {
   await row(page, "E2E Merchant", 'a[href*="/edit/"]').locator('a[href*="/edit/"]').click();
   await expect(page.locator('[name="name"]')).toHaveValue("E2E Merchant");
   await attachPhoto(page);
-  // Response show() tidak memuat kolom ini, jadi form edit kosong (bug lama).
-  await fillNamed(page, { name: "E2E Merchant Baru", phone: "081200000020", address: "Jalan Uji 20" });
+  await expect(page.locator('[name="address"]')).toHaveValue("Jalan Uji 20");
+  await expect(page.locator('[name="phone"]')).toHaveValue("081200000020");
+  await fillNamed(page, { name: "E2E Merchant Baru" });
   await page.locator('[name="keeper_id"]').selectOption({ label: "Keeper User" });
   await page.getByRole("button", { name: "Create Now" }).click();
   await expect(page).toHaveURL("/merchants");

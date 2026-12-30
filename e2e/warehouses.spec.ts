@@ -13,8 +13,8 @@ test("buat, edit, lalu assign produk ke gudang", async ({ page }) => {
   await row(page, "E2E Gudang", 'a[href*="/edit/"]').locator('a[href*="/edit/"]').click();
   await expect(page.locator('[name="name"]')).toHaveValue("E2E Gudang");
   await attachPhoto(page);
-  // Response show() tidak memuat kolom ini, jadi form edit kosong (bug lama).
-  await fillNamed(page, { name: "E2E Gudang Baru", address: "Jalan Uji 10" });
+  await expect(page.locator('[name="address"]')).toHaveValue("Jalan Uji 10");
+  await fillNamed(page, { name: "E2E Gudang Baru" });
   await page.getByRole("button", { name: "Update Warehouse" }).click();
   await expect(page).toHaveURL("/warehouses");
 

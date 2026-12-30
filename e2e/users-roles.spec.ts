@@ -29,8 +29,7 @@ test("buat dan edit role, lalu buat user", async ({ page }) => {
   await expect(page.getByText("E2E User", { exact: true })).toBeVisible();
 });
 
-// Bug lama di backend: POST /users/roles tidak pernah dijawab.
-test.fixme("assign role ke user", async ({ page }) => {
+test("assign role ke user", async ({ page }) => {
   await page.goto("/users/assign-roles");
   // Pilih lewat teks option: label berisi spasi tambahan dari JSX.
   for (const [index, text] of ["E2E User", "e2e-role-baru"].entries()) {

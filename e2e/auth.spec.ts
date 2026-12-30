@@ -20,8 +20,7 @@ test("tanpa login diarahkan ke /login", async ({ page }) => {
   await expect(page).toHaveURL("/login");
 });
 
-// Bug lama di backend: logout memakai cookie membalas 500, sesi tetap hidup.
-test.fixme("logout kembali ke /login", async ({ page }) => {
+test("logout kembali ke /login", async ({ page }) => {
   await loginOk(page, "manager");
   await page.getByRole("button", { name: /log ?out/i }).click();
   await expect(page).toHaveURL("/login");
