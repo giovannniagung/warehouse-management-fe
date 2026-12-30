@@ -1,8 +1,10 @@
 import axios from "axios";
 // import Cookies from "js-cookie"; // ✅ Import js-cookie
 
+const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:8000/api";
+
 const apiClient = axios.create({
-  baseURL: "http://localhost:8000/api", // ✅ Adjusted for API routes
+  baseURL: apiUrl,
   withCredentials: true, // ✅ Required for Sanctum authentication
   withXSRFToken: true,
   headers: {
@@ -16,7 +18,7 @@ apiClient.interceptors.request.use(async (config) => {
   
   // Ensure CSRF token is fetched before login/register
   if (config.url?.includes("/login") || config.url?.includes("/register")) {
-    await axios.get("http://localhost:8000/sanctum/csrf-cookie", {
+    await axios.get(new URL("/sanctum/csrf-cookie", apiUrl).href, {
         withCredentials: true, // ✅ Must include credentials to receive CSRF cookie
         withXSRFToken: true,
     });
