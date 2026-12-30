@@ -26,10 +26,21 @@ test("keeper membuat transaksi tiga langkah", async ({ page }) => {
 
 });
 
-// Bug lama: FE membaca `transaction_products`, API mengirim `products`; halaman kosong.
-test.fixme("transaksi tampil di daftar dan detail", async ({ page }) => {
+test("transaksi tampil di daftar dan detail", async ({ page }) => {
   await page.goto("/transactions");
   await expect(page.getByText("E2E Pembeli").first()).toBeVisible();
-  await page.locator('a[href*="/transactions/details/"]').first().click();
+  await page.getByRole("button", { name: /Product Assigned/ }).first().click();
   await expect(page.getByText("E2E Base Product").first()).toBeVisible();
+  await page.screenshot({ path: "test-results/lihat/daftar.png", fullPage: true });
+
+  // Daftar tidak punya tautan detail; tautannya ada di halaman sukses.
+  await page.goto("/transactions/details/1");
+  await expect(page.getByText("E2E Base Product").first()).toBeVisible();
+  await expect(page.getByText("Keeper User (You)")).toBeVisible();
+  await page.screenshot({ path: "test-results/lihat/detail.png", fullPage: true });
+});
+
+test("profil merchant keeper menampilkan nama keeper", async ({ page }) => {
+  await page.goto("/my-merchant");
+  await expect(page.getByText("(You)")).toBeVisible();
 });
