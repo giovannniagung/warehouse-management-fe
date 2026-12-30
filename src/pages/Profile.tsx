@@ -20,7 +20,7 @@ const Profile = () => {
       <p>Name: {user.name}</p>
       <p>
         Role:{" "}
-        {user.roles?.map((role) => role.name).join(", ") || "N/A"}
+        {user.roles?.join(", ") || "N/A"}
       </p>
       <p>Email: {user.email}</p>
       <p>Phone: {user.phone || "N/A"}</p>

@@ -5,7 +5,7 @@ import { useFetchProduct, useUpdateProduct } from "../../hooks/useProducts";
 import { useFetchCategories } from "../../hooks/useCategories";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ProductFormData, productSchema } from "../../schemas/productSchema";
+import { ProductFormData, ProductFormInput, productSchema } from "../../schemas/productSchema";
 import { AxiosError } from "axios";
 import { ApiErrorResponse } from "../../types/types"; 
 import UserProfileCard from "../../components/UserProfileCard";
@@ -29,7 +29,7 @@ const EditProduct = () => {
     setError,
     setValue,
     formState: { errors },
-  } = useForm<ProductFormData>({
+  } = useForm<ProductFormInput, unknown, ProductFormData>({
     resolver: zodResolver(productSchema),
   });
 

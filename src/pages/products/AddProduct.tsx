@@ -7,7 +7,7 @@ import { AxiosError } from "axios";
 import { ApiErrorResponse } from "../../types/types"; 
 import { Link,   } from "react-router-dom";
 import { useRef, useState } from "react";
-import { ProductFormData, productSchema } from "../../schemas/productSchema";
+import { ProductFormData, ProductFormInput, productSchema } from "../../schemas/productSchema";
 import UserProfileCard from "../../components/UserProfileCard";
 
 const AddProduct = () => {
@@ -27,7 +27,7 @@ const AddProduct = () => {
     setError,
     setValue,
     formState: { errors },
-  } = useForm<ProductFormData>({
+  } = useForm<ProductFormInput, unknown, ProductFormData>({
     resolver: zodResolver(productSchema),
   });
 
