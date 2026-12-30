@@ -1,0 +1,69 @@
+/*
+ * Layout layar sempit. index.css adalah hasil kompilasi Tailwind tanpa aturan responsif,
+ * jadi penyesuaiannya dikumpulkan di sini. Warna, font, dan bentuk komponen tidak diubah.
+ * Di 1280px ke atas tidak ada satu pun aturan yang aktif.
+ */
+.sidebar-bar, .sidebar-close, .sidebar-backdrop { display: none; }
+
+/* Konten menumpuk (ponsel, tablet, laptop kecil) */
+@media (max-width: 1279px) {
+  #main-container, #Content, #Content *, main, main * { min-width: 0; }
+
+  /* Baris boleh turun ke bawah; lebar tetap yang besar menjadi selebar induknya. */
+  /* label dan li dikecualikan: ikon harus tetap di samping isinya. */
+  #root main .flex:not(.flex-col):not(label):not(li),
+  #Top-Bar, #Top-Bar > .flex { flex-wrap: wrap; }
+  #root main [class*="w-[2"], #root main [class*="w-[3"],
+  #root main [class*="w-[4"], #root main [class*="w-[6"] { width: 100%; max-width: 100%; }
+  #root main [class*="min-w-[2"] { min-width: 0; }
+  #root main img { max-width: 100%; }
+  #Content main > .flex:not(.flex-col):not([class*="h-[127px]"]) { flex-direction: column; }
+  #Top-Bar [class*="h-[92px]"] { height: auto; min-height: 92px; }
+  #Top-Bar > [class*="w-fit"] { width: 100%; }
+
+  /* Indikator langkah transaksi: tiga kolom tetap sebaris. */
+  #root main .flex[class*="h-[127px]"]:not(.flex-col):not(label):not(li) { flex-wrap: nowrap; height: auto; min-width: 0; overflow: hidden; }
+  [class*="h-[127px]"] > * { min-width: 0; }
+
+  /* Login: panel hias disembunyikan supaya formulir muat. */
+  main > .blue-gradient { display: none; }
+  main.h-screen { height: auto; min-height: 100vh; padding: 16px; justify-content: center; }
+}
+
+/* Ponsel: teks langkah dikecilkan agar "Transaction" muat dalam sepertiga layar. */
+@media (max-width: 639px) {
+  [class*="h-[127px]"] p { font-size: 13px; line-height: 1.35; }
+}
+
+/* Jendela di atas halaman: muat di layar, baris turun ke bawah. */
+@media (max-width: 767px) {
+  .modal { padding: 12px; }
+  .modal, .modal * { min-width: 0; }
+  .modal > .relative { width: 100%; max-height: 100%; overflow-y: auto; }
+  .modal .flex:not(.flex-col) { flex-wrap: wrap; }
+  .modal [class*="w-[2"] { width: 100%; }
+  .modal .amount { min-width: 3rem; }
+}
+
+/* Sidebar menjadi laci di balik tombol Menu */
+@media (max-width: 1023px) {
+  #main-container { flex-direction: column; }
+  #Content { padding: 0 16px 16px; }
+  #Top-Bar { margin-top: 16px; }
+  #root .grid-cols-3 { grid-template-columns: minmax(0, 1fr); }
+
+  #main-container > aside { width: 100%; padding: 16px 16px 0; background: transparent; }
+  .sidebar-bar {
+    display: flex; flex: 1; align-items: center; justify-content: space-between;
+    padding: 12px 18px; border-radius: 24px; background: #fff;
+  }
+  .sidebar-bar button, .sidebar-close {
+    min-height: 44px; padding: 0 20px; border-radius: 999px; background: #f4f5f9; font-weight: 600;
+  }
+  .sidebar-panel { left: 0; visibility: hidden; transform: translateX(-100%); background: #fff; z-index: 41; }
+  aside[data-open="true"] .sidebar-panel { visibility: visible; transform: none; }
+  aside[data-open="true"] .sidebar-close { display: block; align-self: flex-end; }
+  aside[data-open="true"] .sidebar-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 40; background: rgb(41 45 50 / 0.6);
+  }
+}

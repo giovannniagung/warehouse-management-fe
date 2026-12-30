@@ -15,6 +15,9 @@ const Sidebar = () => {
     );
   };
 
+  // Hanya berpengaruh di layar sempit (mobile.css).
+  const [isOpen, setIsOpen] = useState(false);
+
   const userRoles = user?.roles || [];
 
   const sidebarMenus = [
@@ -121,8 +124,22 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="relative flex h-auto w-[280px] shrink-0 bg-white">
-      <div className="flex flex-col fixed top-0 w-[280px] shrink-0 h-screen pt-[30px] px-4 gap-[30px]">
+    <aside
+      data-open={isOpen}
+      onKeyDown={(e) => e.key === "Escape" && setIsOpen(false)}
+      className="relative flex h-auto w-[280px] shrink-0 bg-white"
+    >
+      <div className="sidebar-bar">
+        <img src="/assets/images/logos/logo.svg" className="h-8 w-fit" alt="logo" />
+        <button type="button" aria-expanded={isOpen} onClick={() => setIsOpen(true)}>
+          Menu
+        </button>
+      </div>
+      <div className="sidebar-backdrop" onClick={() => setIsOpen(false)} />
+      <div className="sidebar-panel flex flex-col fixed top-0 w-[280px] shrink-0 h-screen pt-[30px] px-4 gap-[30px]">
+        <button type="button" className="sidebar-close" onClick={() => setIsOpen(false)}>
+          Close
+        </button>
         <img
           src="/assets/images/logos/logo.svg"
           className="h-8 w-fit"
