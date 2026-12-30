@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient, UseQueryOptions } from "@tanstac
 import apiClient from "../api/axiosConfig";
 import { AxiosError } from "axios";
 import { ApiErrorResponse, CreateTransactionPayload, CreateTransactionResponse, Transaction } from "../types/types";
+import { DashboardSummary } from "../types/transaction";
 import { useTransaction } from "../context/TransactionContext"; 
 import { useNavigate } from "../lib/router"; 
 
@@ -85,3 +86,15 @@ export const useFetchMerchantTransactions = (
       },
     });
   };
+
+// Total dashboard dihitung server; daftar transaksi hanya berisi halaman pertama.
+export const useFetchDashboardSummary = () => {
+  return useQuery<DashboardSummary, AxiosError>({
+    queryKey: ["dashboard-summary"],
+    queryFn: async () => {
+      const response = await apiClient.get("/dashboard-summary");
+      return response.data;
+    },
+  });
+};
+

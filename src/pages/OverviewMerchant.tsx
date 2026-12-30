@@ -1,6 +1,6 @@
 import Sidebar from "../components/Sidebar";
 import { useAuth } from "../hooks/useAuth";
-import { useFetchMerchantTransactions } from "../hooks/useTransactions";
+import { useFetchMerchantTransactions, useFetchDashboardSummary } from "../hooks/useTransactions";
 import UserProfileCard from "../components/UserProfileCard";
 import React, { useState } from "react";
 import { useFetchProduct } from "../hooks/useProducts";
@@ -16,15 +16,9 @@ const OverviewMerchant = () => {
   
   const transactions = transactionsResponse ?? [];  
 
-    const totalRevenue =
-  transactions.reduce((sum, tx) => sum + tx.grand_total, 0); 
-
-    const totalProductsSold =
-  transactions.reduce(
-    (sum, tx) =>
-      sum + tx.transaction_products.reduce((acc, p) => acc + p.quantity, 0),
-    0
-  );
+  const { data: summary } = useFetchDashboardSummary();
+  const totalRevenue = summary?.total_revenue ?? 0;
+  const totalProductsSold = summary?.total_products_sold ?? 0;
 
   const latestTransactions = transactions.slice(0, 4);
 
@@ -124,7 +118,7 @@ const OverviewMerchant = () => {
                 </div>
                 <div className="flex flex-col gap-[6px]">
                   <p className="font-semibold text-[32px]">
-                    {transactions?.length ?? 0}
+                    {summary?.total_transactions ?? 0}
                   </p>
                   <p className="font-medium text-lg text-monday-gray">
                     Total Transactions

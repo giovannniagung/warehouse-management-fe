@@ -45,3 +45,9 @@ export interface CreateTransactionResponse {
   message: string;
   data: Transaction;
 };
+
+export interface DashboardSummary {
+  total_transactions: number;
+  total_revenue: number;
+  total_products_sold: number;
+}

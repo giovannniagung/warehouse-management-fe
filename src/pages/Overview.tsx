@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useFetchAllTransactions } from "../hooks/useTransactions"; 
+import { useFetchAllTransactions, useFetchDashboardSummary } from "../hooks/useTransactions"; 
 import { useFetchProduct } from "../hooks/useProducts"; 
 import Sidebar from "../components/Sidebar";
 import UserProfileCard from "../components/UserProfileCard";
@@ -21,17 +21,12 @@ const Overview = () => {
   );
   const { data: selectedProduct } = useFetchProduct(selectedProductId || 0);
 
+  const { data: summary } = useFetchDashboardSummary();
+
   if (!transactions) return <p> transactions notfound...</p>;
 
-  const totalRevenue =
-    transactions.reduce((sum, tx) => sum + tx.grand_total, 0) ?? 0;
-
-  const totalProductsSold =
-    transactions.reduce(
-      (sum, tx) =>
-        sum + tx.transaction_products.reduce((acc, p) => acc + p.quantity, 0),
-      0
-    ) ?? 0; 
+  const totalRevenue = summary?.total_revenue ?? 0;
+  const totalProductsSold = summary?.total_products_sold ?? 0;
 
   if (isPending) return <p>Loading data...</p>;
 
@@ -118,7 +113,7 @@ const Overview = () => {
                 </div>
                 <div className="flex flex-col gap-[6px]">
                   <p className="font-semibold text-[32px]">
-                    {transactions.length.toLocaleString("id") || 0}
+                    {(summary?.total_transactions ?? 0).toLocaleString("id")}
                   </p>
                   <p className="font-medium text-lg text-monday-gray">
                     Total Transactions
