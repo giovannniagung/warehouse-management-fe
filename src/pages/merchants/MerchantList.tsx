@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/router";
 import Sidebar from "../../components/Sidebar";
 import { useFetchMerchants } from "../../hooks/useMerchants";
 import UserProfileCard from "../../components/UserProfileCard";

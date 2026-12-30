@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link,  useParams } from "react-router-dom";
+import { Link,  useParams } from "../../lib/router";
 import Sidebar from "../../components/Sidebar";
 import { useFetchProduct, useUpdateProduct } from "../../hooks/useProducts";
 import { useFetchCategories } from "../../hooks/useCategories";

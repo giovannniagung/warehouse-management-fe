@@ -7,7 +7,7 @@ import { RoleFormData, roleSchema } from "../../schemas/roleSchema";
 import { AxiosError } from "axios"; 
 import { ApiErrorResponse } from "../../types/types";
 import UserProfileCard from "../../components/UserProfileCard";
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/router";
 
 const AddRole = () => {
   const { mutate: createRole, isPending } = useCreateRole();

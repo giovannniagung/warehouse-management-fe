@@ -7,7 +7,7 @@ import { AxiosError } from "axios";
 import { ApiErrorResponse } from "../../types/types";
 import UserProfileCard from "../../components/UserProfileCard";
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/router";
 
 const AddUser = () => {
   const { mutate: createUser, isPending } = useCreateUser();

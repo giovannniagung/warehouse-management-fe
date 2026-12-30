@@ -1,5 +1,5 @@
 import Sidebar from "../../components/Sidebar";
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/router";
 import { useFetchMerchantTransactions } from "../../hooks/useTransactions"; 
 import { useAuth } from "../../hooks/useAuth"; 
 import UserProfileCard from "../../components/UserProfileCard";

@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "../lib/router";
 import { useAuth } from "../hooks/useAuth";
 import { useState } from "react";
 

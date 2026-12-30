@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import apiClient from "../api/axiosConfig";
 import { AxiosError } from "axios";
 import { ApiErrorResponse } from "../types/types";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../lib/router";
 
 interface AssignUserRolePayload {
   user_id: number;

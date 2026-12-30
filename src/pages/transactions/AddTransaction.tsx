@@ -5,7 +5,7 @@ import StepTwo from "./components/StepTwo";
 import StepThree from "./components/StepThree";
 import UserProfileCard from "../../components/UserProfileCard";
 import ProductModal from "./components/ProductModal";
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/router";
 
 const AddTransaction = () => {
   const [step, setStep] = useState(1);

@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import apiClient from "../api/axiosConfig";
 import { AxiosError } from "axios";
 import { ApiErrorResponse, AssignProductPayload } from "../types/types"; 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../lib/router";
 
 export const useAssignProduct = () => {
   const queryClient = useQueryClient();

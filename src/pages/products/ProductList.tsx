@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/router";
 import Sidebar from "../../components/Sidebar";
 import { useFetchProduct, useFetchProducts } from "../../hooks/useProducts";
 import React, { useState } from "react"; 

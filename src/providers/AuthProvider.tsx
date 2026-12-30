@@ -3,7 +3,7 @@ import { User } from "../types/types";
 import { authService } from "../api/authService";
 import { AuthContext } from "../context/AuthContext";
 // import Cookies from "js-cookie"; // ✅ Import js-cookie
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "../lib/router";
 
 interface AuthProviderProps {
   children: ReactNode;

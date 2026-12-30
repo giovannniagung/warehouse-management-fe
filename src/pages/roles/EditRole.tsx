@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "../../lib/router";
 import Sidebar from "../../components/Sidebar";
 import { useFetchRole, useUpdateRole } from "../../hooks/useRoles";
 import { useForm } from "react-hook-form";

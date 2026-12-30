@@ -9,7 +9,7 @@ import {
 import { AxiosError } from "axios";
 import { ApiErrorResponse } from "../../types/types";
 import UserProfileCard from "../../components/UserProfileCard";
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/router";
 import { useRef, useState } from "react";
 
 const AddWarehouse = () => {

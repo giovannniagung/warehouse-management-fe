@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "../../lib/router";
 import { useFetchMerchant } from "../../hooks/useMerchants";
 import { useFetchProduct } from "../../hooks/useProducts";
 import { useUpdateMerchantProduct } from "../../hooks/useMerchantProducts";

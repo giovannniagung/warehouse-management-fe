@@ -5,7 +5,7 @@ import { useFetchRoles } from "../../hooks/useRoles";
 import Sidebar from "../../components/Sidebar";
 import { useAssignUserRole } from "../../hooks/useAssignRoles";
 import UserProfileCard from "../../components/UserProfileCard";
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/router";
 
 const AssignUserRole = () => {
   const { data: users, isPending: loadingUsers } = useFetchUsers();

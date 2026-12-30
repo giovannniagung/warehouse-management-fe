@@ -5,7 +5,7 @@ import { CategoryFormData, categorySchema } from "../../schemas/categorySchema";
 import { ApiErrorResponse } from "../../types/types";
 import { AxiosError } from "axios";
 import { useCreateCategory } from "../../hooks/useCategories";
-import { Link,   } from "react-router-dom"; 
+import { Link,   } from "../../lib/router"; 
 import { useRef, useState } from "react";
 import UserProfileCard from "../../components/UserProfileCard";
 

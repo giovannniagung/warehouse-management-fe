@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { transactionSchema } from "../../../schemas/transactionSchema";
 import { CustomerFormData } from "../../../types/types";
-import { Link } from "react-router-dom";
+import { Link } from "../../../lib/router";
 import { useMyMerchantProfile } from "../../../hooks/useMerchants";
 
 

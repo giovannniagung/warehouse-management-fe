@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useAuth } from "./useAuth";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../lib/router";
 
 export const useRoleRedirect = () => {
   const { user, loading } = useAuth();

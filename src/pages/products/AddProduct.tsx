@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AxiosError } from "axios";
 import { ApiErrorResponse } from "../../types/types"; 
-import { Link,   } from "react-router-dom";
+import { Link,   } from "../../lib/router";
 import { useRef, useState } from "react";
 import { ProductFormData, ProductFormInput, productSchema } from "../../schemas/productSchema";
 import UserProfileCard from "../../components/UserProfileCard";
