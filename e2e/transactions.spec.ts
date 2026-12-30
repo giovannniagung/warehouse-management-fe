@@ -24,6 +24,10 @@ test("keeper membuat transaksi tiga langkah", async ({ page }) => {
     await expect(page.getByText(amount, { exact: true })).toBeVisible();
   }
 
+  await page.getByRole("link", { name: /View Details/i }).click();
+  await expect(page.getByText("Product Purchased")).toBeVisible();
+  await expect(page).toHaveURL(/\/transactions\/details\/\d+$/);
+
 });
 
 test("transaksi tampil di daftar dan detail", async ({ page }) => {

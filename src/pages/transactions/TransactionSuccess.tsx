@@ -1,13 +1,18 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "../../lib/router";
 
 const TransactionSuccess = () => {
-  const { state } = useLocation();
+  const location = useLocation();
   const navigate = useNavigate();
+  // Dibaca sekali saat halaman dibuka: ketika pindah halaman, location sudah milik tujuan
+  // sementara komponen ini masih terpasang.
+  const [state] = useState(location.state);
 
-  if (!state) {
-    navigate("/transactions");
-    return null;
-  }
+  useEffect(() => {
+    if (!state) navigate("/transactions", { replace: true });
+  }, [state, navigate]);
+
+  if (!state) return null;
 
   const {
     customerName,

@@ -52,3 +52,20 @@ export default tseslint.config({
   },
 })
 ```
+
+## Menjalankan dan deploy
+
+Aplikasi ini TanStack Start dalam mode SPA (tanpa SSR).
+
+- `npm run dev`: server pengembangan di port 5174.
+- `npm run build`: hasil statis ada di `dist/client`. `dist/server` hanya dipakai saat build.
+- `VITE_API_URL`: alamat API, diisi saat build.
+- `npm run test:e2e`: butuh repo `api-warehouse-project` di folder sebelah.
+
+Sajikan `dist/client`. Tidak ada `index.html`, jadi server harus mengarahkan semua URL yang bukan file ke `/_shell.html`. Contoh nginx:
+
+```nginx
+location / {
+    try_files $uri /_shell.html;
+}
+```
