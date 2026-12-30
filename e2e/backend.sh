@@ -17,5 +17,7 @@ php artisan config:show database.connections.sqlite.database | grep -q '/tmp/war
 
 rm -f "$DB_DATABASE" && touch "$DB_DATABASE"
 php artisan migrate:fresh --seed --force
+# Seeder memakai nomor telepon acak; dibuat tetap agar screenshot bisa dibandingkan.
+php artisan tinker --execute='foreach (App\Models\User::all() as $u) { $u->forceFill(["phone" => "08120000000".$u->id, "created_at" => "2026-01-0".$u->id])->save(); }'
 [ -e public/storage ] || php artisan storage:link
 exec php artisan serve --port=8001 --no-reload
